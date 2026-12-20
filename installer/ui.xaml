@@ -1,0 +1,70 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Vynoriq Enhance Setup" Width="980" Height="620" WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+ Background="#0B0D13" Foreground="#EEF0F6" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True">
+ <Window.Resources>
+  <LinearGradientBrush x:Key="Grad" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#3FF5EC" Offset="0"/><GradientStop Color="#8B7DFF" Offset="1"/></LinearGradientBrush>
+  <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Rectangle Margin="-3" RadiusX="12" RadiusY="12" Stroke="#FFFFFF" StrokeThickness="2"/></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Main" TargetType="Button"><Setter Property="Height" Value="50"/><Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#05060A"/><Setter Property="Background" Value="{StaticResource Grad}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" CornerRadius="10" Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value=".88"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value=".75"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Quiet" TargetType="Button" BasedOn="{StaticResource Main}"><Setter Property="Background" Value="#1A1E2A"/><Setter Property="Foreground" Value="#EEF0F6"/></Style>
+  <Style x:Key="Link" TargetType="Button"><Setter Property="Foreground" Value="#3FF5EC"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><TextBlock x:Name="t" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="TextDecorations" Value="Underline"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Cap" TargetType="Button"><Setter Property="Width" Value="46"/><Setter Property="Height" Value="40"/><Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/><Setter Property="FontSize" Value="10"/><Setter Property="Foreground" Value="#C2C7D4"/><Setter Property="IsTabStop" Value="False"/><Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#262B3A"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value=".3"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#C2C7D4"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox"><StackPanel Orientation="Horizontal" Background="Transparent"><Border x:Name="b" Width="20" Height="20" CornerRadius="5" BorderThickness="1.5" BorderBrush="#5D6578" Background="#12151E"><Path x:Name="c" Data="M4,9 L8,13 L14,5" Stroke="#05060A" StrokeThickness="2.2" Visibility="Collapsed" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="-1,-1,0,0"/></Border><ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
+   <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="c" Property="Visibility" Value="Visible"/><Setter TargetName="b" Property="Background" Value="#3FF5EC"/><Setter TargetName="b" Property="BorderBrush" Value="#3FF5EC"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="ScrollBar"><Setter Property="Width" Value="12"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Grid Background="#12151E"><Track x:Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#4A5164" CornerRadius="4" Margin="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="P" TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#C2C7D4"/><Setter Property="LineHeight" Value="22"/></Style>
+ </Window.Resources>
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="560"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Grid ClipToBounds="True" AutomationProperties.Name="Sample video before and after">
+   <Image x:Name="After" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+   <Image x:Name="Before" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"><Image.Clip><RectangleGeometry x:Name="Cut" Rect="0,0,560,620"><RectangleGeometry.Transform><TranslateTransform x:Name="CutX" X="-280"/></RectangleGeometry.Transform></RectangleGeometry></Image.Clip></Image>
+   <Rectangle VerticalAlignment="Bottom" Height="190"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00070910" Offset="0"/><GradientStop Color="#E6070910" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+   <Grid HorizontalAlignment="Left" Width="44" Margin="-22,0,0,0"><Grid.RenderTransform><TranslateTransform x:Name="LineX" X="280"/></Grid.RenderTransform>
+    <Rectangle Width="2" Fill="White"/><Ellipse Width="44" Height="44" Fill="White"/><Path Data="M6,0 L0,6 L6,12 M14,0 L20,6 L14,12" Stroke="#0B0D13" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid>
+   <Border VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="24" Background="#CC070910" CornerRadius="6" Padding="12,7"><TextBlock Text="Before: 540p" FontWeight="SemiBold" FontSize="13"/></Border>
+   <Border VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="24" Background="#CC070910" CornerRadius="6" Padding="12,7"><TextBlock Text="After: 4K, Max Sharp" FontWeight="SemiBold" FontSize="13" Foreground="#3FF5EC"/></Border>
+  </Grid>
+  <Grid Grid.Column="1">
+   <StackPanel Orientation="Horizontal" Margin="36,20,0,0" VerticalAlignment="Top"><Image x:Name="V" Height="24" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="Vynoriq Enhance Setup" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,-1,0,0"/></StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"><Button x:Name="Min" Style="{StaticResource Cap}" Content="&#xE921;" AutomationProperties.Name="Minimise"/><Button x:Name="X" Style="{StaticResource Cap}" Content="&#xE8BB;" AutomationProperties.Name="Close"/></StackPanel>
+
+   <Grid x:Name="Start" Margin="36,84,36,30">
+    <StackPanel><Image x:Name="Icon1" Width="76" Height="76" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
+     <TextBlock Text="Vynoriq Enhance" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="32" FontWeight="SemiBold" Margin="-1,16,0,0"/>
+     <TextBlock x:Name="Ver" Foreground="#9AA2B5" Margin="0,4,0,0"/>
+     <TextBlock Style="{StaticResource P}" Margin="0,16,0,0" Text="Make old and small videos sharper, up to 4K. Everything runs on your own PC. Nothing is uploaded."/></StackPanel>
+    <StackPanel VerticalAlignment="Bottom">
+     <Border Background="#12151E" BorderBrush="#262B3A" BorderThickness="1" CornerRadius="10" Padding="14,11"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock x:Name="Need" Foreground="#9AA2B5" FontSize="12.5"/><TextBlock x:Name="Dir" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="37" FontSize="13" Margin="0,2,12,0"/></StackPanel><Button x:Name="Pick" Grid.Column="1" Style="{StaticResource Link}" Content="Change" VerticalAlignment="Center" AutomationProperties.Name="Change install folder"/></Grid></Border>
+     <CheckBox x:Name="Desk" Content="Add a desktop shortcut" IsChecked="True" Margin="0,16,0,18" HorizontalAlignment="Left"/>
+     <Button x:Name="Go" Style="{StaticResource Main}" Content="Install" IsDefault="True"/>
+     <StackPanel Orientation="Horizontal" Margin="0,14,0,0" HorizontalAlignment="Center"><TextBlock Text="By installing you accept the " Foreground="#9AA2B5" FontSize="12.5"/><Button x:Name="Lic" Style="{StaticResource Link}" Content="licences" FontSize="12.5"/></StackPanel></StackPanel>
+   </Grid>
+
+   <Grid x:Name="Work" Margin="36,84,36,40" Visibility="Collapsed">
+    <StackPanel><TextBlock x:Name="WorkT" Text="Installing" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="32" FontWeight="SemiBold"/>
+     <TextBlock x:Name="Step" Style="{StaticResource P}" Margin="0,8,0,0"/></StackPanel>
+    <StackPanel VerticalAlignment="Center"><TextBlock x:Name="Pct" Text="0%" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="84" FontWeight="SemiBold" Margin="-4,0,0,6"/>
+     <Grid x:Name="Bar" Height="8" AutomationProperties.Name="Progress"><Border Background="#1F2431" CornerRadius="4"/><Border x:Name="Fill" Background="{StaticResource Grad}" CornerRadius="4" HorizontalAlignment="Left" Width="0"/></Grid></StackPanel>
+    <TextBlock x:Name="WorkP" VerticalAlignment="Bottom" Style="{StaticResource P}" Text="The AI models are part of the app, so it works without internet as soon as this is done."/>
+   </Grid>
+
+   <Grid x:Name="Done" Margin="36,84,36,30" Visibility="Collapsed">
+    <StackPanel><Image x:Name="Icon2" Width="76" Height="76" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock x:Name="DoneT" Text="Ready to use" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="32" FontWeight="SemiBold" Margin="-1,16,0,0"/>
+     <TextBlock Style="{StaticResource P}" Margin="0,12,0,0" Text="Start with one short clip. Press Preview 5s to compare before and after, then export the whole video."/></StackPanel>
+    <StackPanel VerticalAlignment="Bottom"><Button x:Name="Open" Style="{StaticResource Main}" Content="Open Vynoriq Enhance"/><Button x:Name="Fin" Style="{StaticResource Quiet}" Content="Close" Margin="0,12,0,0"/></StackPanel>
+   </Grid>
+
+   <Grid x:Name="Fail" Margin="36,84,36,30" Visibility="Collapsed">
+    <StackPanel><TextBlock x:Name="FailT" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Name="FailP" Style="{StaticResource P}" Margin="0,14,0,0"/></StackPanel>
+    <StackPanel VerticalAlignment="Bottom"><Button x:Name="Again" Style="{StaticResource Main}" Content="Try again"/><Button x:Name="Back" Style="{StaticResource Quiet}" Content="Back" Margin="0,12,0,0"/></StackPanel>
+   </Grid>
+  </Grid>
+  <Grid x:Name="LicBox" Grid.ColumnSpan="2" Background="#0B0D13" Visibility="Collapsed"><Grid Margin="36,30,36,30"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <TextBlock Text="Licences and credits" FontSize="24" FontWeight="SemiBold"/><TextBox x:Name="LicT" Grid.Row="1" Margin="0,14" Background="#12151E" Foreground="#C2C7D4" BorderBrush="#262B3A" Padding="14" IsReadOnly="True" FontFamily="Consolas" FontSize="13" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+   <Button x:Name="LicOk" Grid.Row="2" Style="{StaticResource Quiet}" Content="Back" Width="160" HorizontalAlignment="Right"/></Grid></Grid>
+ </Grid>
+</Window>
