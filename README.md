@@ -2,6 +2,13 @@
 
 > 🌐 **More free tools and Windows software at [vynoriq.com](https://vynoriq.com)**: [Free tools](https://vynoriq.com/tools/) · [Toolbox](https://vynoriq.com/tools/all/) · [Software](https://vynoriq.com/software/)
 
+## In short
+
+- **What it does:** An offline AI video enhancer for Windows. It upscales Shorts, Reels and game clips to 4K, makes them smooth 60 fps and keeps the original audio.
+- **Why use it:** Sharper, smoother videos without a paid Topaz licence or uploading your clips anywhere. It runs on your own GPU.
+- **Price:** Free. More free tools and software at [vynoriq.com](https://vynoriq.com).
+
+
 **A free, offline AI video enhancer for Windows. Upscale Shorts, Reels and game clips to 4K, make them 60 fps, and keep the original sound. Everything runs on your own graphics card.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2f7d32)](LICENSE)
