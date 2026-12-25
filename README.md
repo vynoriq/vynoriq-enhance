@@ -1,5 +1,7 @@
 # <img src="media/icon.png" width="56" height="56" align="top" alt="Vynoriq Enhance icon"> Vynoriq Enhance
 
+> 🌐 **More free tools and Windows software at [vynoriq.com](https://vynoriq.com)**: [Free tools](https://vynoriq.com/tools/) · [Toolbox](https://vynoriq.com/tools/all/) · [Software](https://vynoriq.com/software/)
+
 **A free, offline AI video enhancer for Windows. Upscale Shorts, Reels and game clips to 4K, make them 60 fps, and keep the original sound. Everything runs on your own graphics card.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2f7d32)](LICENSE)
@@ -135,3 +137,11 @@ Found a problem? Please [open an issue](https://github.com/vynoriq/vynoriq-enhan
 ## Licence
 
 The Vynoriq Enhance app code is under the [MIT licence](LICENSE). The AI models, FFmpeg and the other parts keep their own licences, listed in [LICENSES.md](LICENSES.md).
+
+## More from Vynoriq
+
+🌐 **Visit [vynoriq.com](https://vynoriq.com)** for more free tools and software, all free to start and with no sign-up:
+
+- **[Free browser tools](https://vynoriq.com/tools/)**: PDF, images, video, Urdu, construction calculators. Everything runs in your browser and nothing is uploaded.
+- **[Toolbox](https://vynoriq.com/tools/all/)**: hundreds of small tools in one place.
+- **[Windows software](https://vynoriq.com/software/)**: Planner Pro, Commercial, DocControl, ShowMe, Dub, Enhance and more.
